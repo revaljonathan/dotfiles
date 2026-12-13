@@ -39,6 +39,7 @@ alias y='yazi'
 unalias ls
 alias ls='eza --sort=modified --reverse --color=always --icons --git --group-directories-first'
 alias lc='ls -l'
+alias lct='ls -l --tree'
 alias la='lc -A'
 alias lsa='lc -G'
 alias lt='ls -T'
