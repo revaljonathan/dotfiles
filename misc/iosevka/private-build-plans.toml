@@ -52,7 +52,7 @@ h = "straight-serifless"
 i = "serifed"
 j = "serifed"
 k = "straight-serifless"
-l = "serifed-flat-tailed"
+l = "serifed"
 m = "serifless"
 n = "straight-serifless"
 p = "eared-serifless"
@@ -194,7 +194,7 @@ menu = 5
 css = "normal"
 
 [buildPlans.Carbonsevka.widths.SemiExtended]
-shape = 548
+shape = 545
 menu = 6
 css = "semi-expanded"
 
@@ -205,7 +205,7 @@ menu = "upright"
 css = "normal"
 
 [buildPlans.Carbonsevka.slopes.Italic]
-angle = 9.4
+angle = 10.4
 shape = "italic"
 menu = "italic"
 css = "italic"
