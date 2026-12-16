@@ -4,6 +4,7 @@ spacing = "normal"
 serifs = "sans"
 noCvSs = true
 exportGlyphNames = false
+noLigation = true
 
 [buildPlans.Carbonsevka.variants.design]
 one = "base"
@@ -77,9 +78,9 @@ paren = "normal"
 brace = "curly"
 guillemet = "curly"
 number-sign = "upright"
-ampersand = "closed"
-at = "threefold"
-dollar = "through"
+ampersand = "upper-open"
+at = "compact"
+dollar = "interrupted"
 percent = "rings-continuous-slash"
 bar = "force-upright"
 question = "corner"
@@ -163,9 +164,9 @@ paren = "normal"
 brace = "curly"
 guillemet = "curly"
 number-sign = "upright"
-ampersand = "closed"
-at = "threefold"
-dollar = "through"
+ampersand = "upper-open"
+at = "compact"
+dollar = "interrupted"
 percent = "rings-continuous-slash"
 bar = "natural-slope"
 question = "corner"
@@ -194,7 +195,7 @@ menu = 5
 css = "normal"
 
 [buildPlans.Carbonsevka.widths.SemiExtended]
-shape = 545
+shape = 550
 menu = 6
 css = "semi-expanded"
 
@@ -209,3 +210,7 @@ angle = 10.4
 shape = "italic"
 menu = "italic"
 css = "italic"
+
+[buildPlans.Carbonsevka.metricOverride]
+xHeight = 530
+cap = 730
