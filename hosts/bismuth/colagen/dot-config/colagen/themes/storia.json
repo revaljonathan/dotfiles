@@ -1,15 +1,15 @@
 {
-  "scrim": "#030303",
+  "scrim": "#0a0a0a",
   "base": "#121212",
-  "surface": "#181818",
+  "surface": "#1c1c1c",
   "elevated": "#272727",
   "border": {
-    "base": "#353535",
-    "surface": "#414141"
+    "base": "#3a3a3a",
+    "surface": "#4f4f4f"
   },
   "text": {
-    "dim": "#acacac",
-    "subtext": "#d3d3d3",
+    "dim": "#6b6b6b",
+    "subtext": "#8e8e8e",
     "main": "#e6e6e6",
     "bright": "#f4f4f4"
   },
