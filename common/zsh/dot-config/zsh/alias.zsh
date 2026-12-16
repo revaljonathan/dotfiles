@@ -78,3 +78,4 @@ alias tmk='tmux kill-session -t'
 
 alias gpl='git pull'
 alias tss='tailscale serve'
+alias gg='sudo -u gitgud /usr/local/bin/gitgud'
