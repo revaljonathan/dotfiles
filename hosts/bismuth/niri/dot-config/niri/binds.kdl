@@ -4,7 +4,7 @@ binds {
     super+shift+W { toggle-column-tabbed-display; }
     super+Q repeat=false { close-window; }
     super+Shift+V { toggle-window-floating; }
-    // super+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    super+shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     super+Return { spawn "kitty"; }
 
