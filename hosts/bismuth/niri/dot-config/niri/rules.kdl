@@ -182,6 +182,33 @@ window-rule {
 }
 
 window-rule {
+    match title="[Nn]ordend"
+    background-effect {
+        blur true
+    }
+    popups {
+        geometry-corner-radius 0
+        background-effect {
+            blur true
+        }
+    }
+    open-floating false
+}
+window-rule {
+    match title="^File Upload"
+    background-effect {
+        blur true
+    }
+    popups {
+        geometry-corner-radius 0
+        background-effect {
+            blur true
+        }
+    }
+    default-column-width { fixed 1250; }
+    default-window-height { fixed 860; }
+}
+window-rule {
     match app-id="[Tt]hunar"
     background-effect {
         blur true
