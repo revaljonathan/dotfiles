@@ -78,4 +78,4 @@ alias tmk='tmux kill-session -t'
 
 alias gpl='git pull'
 alias tss='tailscale serve'
-alias dusk='\sudo -u duskgit /usr/local/bin/duskgit'
+alias dusk='sudo -u duskgit /usr/local/bin/duskgit'
