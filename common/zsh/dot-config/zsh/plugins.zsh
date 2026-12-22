@@ -2,7 +2,6 @@ plugins=(
     zsh-autosuggestions
     sudo
     fzf-tab
-    zsh-syntax-highlighting
 )
 
 zstyle ':completion:*' menu select
