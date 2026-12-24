@@ -6,5 +6,6 @@ hosts:
 - gallium, x1 carbon gen 6 
 - bismuth, legion 5
 
+
 ## stow-ing guide
 1. run ./stow.sh -h
