@@ -14,5 +14,4 @@ BRIGHTNESS=$(brightnessctl get)
 MAX=$(brightnessctl max)
 PERCENT=$((BRIGHTNESS * 100 / MAX))
 
-quickshell ipc call osd setBrightness "$PERCENT"
-quickshell ipc call bar updateBrightness
+quickshell ipc call bar osd bri "$PERCENT" 0

@@ -12,7 +12,8 @@ mute)
     ;;
 esac
 
-VOLUME=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}')
-MUTED=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -c MUTED)
+OUT=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+VOLUME=$(awk '{print int($2 * 100 + 0.5)}' <<< "$OUT")
+MUTED=$(grep -c MUTED <<< "$OUT")
 
-quickshell ipc call osd setVolume "$VOLUME" "$MUTED"
+quickshell ipc call bar osd vol "$VOLUME" "$MUTED"
