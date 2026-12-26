@@ -29,9 +29,13 @@ trap 'exit 0' INT TERM HUP
 
 urldecode() { printf '%b' "${1//%/\\x}"; }
 
+fallback_icon() {
+    [[ -r $FALLBACK_ICON ]] && printf '%s' "$FALLBACK_ICON" || printf '%s' "audio-x-generic"
+}
+
 resolve_icon() {
     local url="$1" dest path
-    [[ -z $url ]] && { printf '%s' "$FALLBACK_ICON"; return; }
+    [[ -z $url ]] && { fallback_icon; return; }
 
     dest="$ARTDIR/$(printf '%s' "$url" | md5sum | cut -d' ' -f1)"
     if [[ ! -s $dest ]]; then
@@ -45,7 +49,7 @@ resolve_icon() {
         esac
     fi
 
-    [[ -s $dest ]] && printf '%s' "$dest" || printf '%s' "$FALLBACK_ICON"
+    [[ -s $dest ]] && printf '%s' "$dest" || fallback_icon
 }
 
 handle() {
@@ -67,8 +71,9 @@ handle() {
 
     # Replace the previous media notification instead of stacking them.
     local args=(-a media -i "$icon" -t "$TIMEOUT" -p)
-    [[ -n $NOTIF_ID ]] && args+=(-r "$NOTIF_ID")
+    [[ $NOTIF_ID =~ ^[1-9][0-9]*$ ]] && args+=(-r "$NOTIF_ID")
     NOTIF_ID=$(notify-send "${args[@]}" -- "$title" "$body" 2>/dev/null) || NOTIF_ID=""
+    [[ $NOTIF_ID =~ ^[1-9][0-9]*$ ]] || NOTIF_ID=""
 }
 
 while :; do
@@ -92,6 +97,7 @@ while :; do
 
     exec {fd}<&-
     kill "$PLAYERCTL_PID" 2>/dev/null
+    wait "$PLAYERCTL_PID" 2>/dev/null
     PLAYERCTL_PID=""
     sleep 2   # then restart playerctl
 done
