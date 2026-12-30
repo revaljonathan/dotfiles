@@ -121,11 +121,7 @@ blur = true
 # --- Layer rules ---
 
 [[layer_rule]]
-match.namespace = "qs-bar|qs-vert-bar"
-blur = true
-
-[[layer_rule]]
-match.namespace = "qs-master|qs-calculator|qs-dashboard|qs-monitor|qs-emoji|qs-browse|qs-wall|qs-clipboard|qs-launcher"
+match.namespace = "qs-tui-launcher"
 blur = true
 blur_optimized = false
 

@@ -41,6 +41,7 @@ window-rule {
     match title="[Aa]rknights"
     open-floating false
     open-fullscreen true
+    offscreen-fps 1
 }
 
 window-rule {
@@ -52,6 +53,7 @@ window-rule {
 window-rule {
   match title="LimbusCompany"
   open-maximized true
+  offscreen-fps 1
 }
 
 window-rule {
@@ -80,20 +82,6 @@ window-rule {
     open-floating true
     default-column-width { fixed 1000; }
     default-window-height { fixed 700; }
-}
-layer-rule {
-    match namespace="qs-bar|qs-vert-bar"
-    background-effect {
-        blur true
-    } 
-}
-
-layer-rule {
-    match namespace="qs-master|qs-calculator|qs-dashboard|qs-monitor|qs-emoji|qs-browse|qs-wall|qs-clipboard|qs-launcher"
-    background-effect {
-        blur true
-        xray false
-    } 
 }
 
 window-rule {
