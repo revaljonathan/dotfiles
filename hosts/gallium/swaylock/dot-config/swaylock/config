@@ -6,22 +6,22 @@ clock
 timestr=%H:%M:%S
 datestr=%a, %b %e
 
-color=171a20ff
-bs-hl-color=f88389ff
-caps-lock-bs-hl-color=f88389
-caps-lock-key-hl-color=99befa
+color=121316ff
+bs-hl-color=f65c64ff
+caps-lock-bs-hl-color=f65c64
+caps-lock-key-hl-color=689ff8
 
-inside-color=171a20
-inside-clear-color=171a20
-inside-caps-lock-color=171a20
-inside-ver-color=171a20
-inside-wrong-color=171a20
+inside-color=121316
+inside-clear-color=121316
+inside-caps-lock-color=121316
+inside-ver-color=121316
+inside-wrong-color=121316
 
-key-hl-color=99befa
+key-hl-color=689ff8
 
 layout-bg-color=00000000
 layout-border-color=00000000
-layout-text-color=d3dae6
+layout-text-color=e2e4e7
 
 line-color=00000000
 line-clear-color=00000000
@@ -29,16 +29,16 @@ line-caps-lock-color=00000000
 line-ver-color=00000000
 line-wrong-color=00000000
 
-ring-color=31353f
-ring-clear-color=a7d5ae
+ring-color=2b2e35
+ring-clear-color=84c58e
 ring-caps-lock-color=595959
-ring-ver-color=a7d5ae
-ring-wrong-color=f88389
+ring-ver-color=84c58e
+ring-wrong-color=f65c64
 
 separator-color=00000000
 
-text-color=d3dae6
-text-clear-color=a7d5ae
+text-color=e2e4e7
+text-clear-color=84c58e
 text-caps-lock-color=595959
-text-ver-color=a7d5ae
-text-wrong-color=f88389
+text-ver-color=84c58e
+text-wrong-color=f65c64

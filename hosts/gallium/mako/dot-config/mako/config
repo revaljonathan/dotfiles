@@ -29,11 +29,11 @@ on-button-right=dismiss-all
 on-touch=invoke-default-action
 
 layer=top
-format=<span foreground='#8f95a4'>%a</span>\n<b>%s</b>\n<span>%b</span>
-background-color=#262930
-text-color=#d3dae6
-border-color=#414650
-progress-color=over #262930
+format=<span foreground='#8c919d'>%a</span>\n<b>%s</b>\n<span>%b</span>
+background-color=#22242a
+text-color=#e2e4e7
+border-color=#40444c
+progress-color=over #22242a
 
 [urgency=high]
-border-color=#f88389    
+border-color=#f65c64    

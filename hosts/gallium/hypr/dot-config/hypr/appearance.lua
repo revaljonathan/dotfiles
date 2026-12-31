@@ -6,8 +6,8 @@ hl.config({
         border_size      = 2,
 
         col              = {
-            active_border   = "rgb(fcbdd8)",
-            inactive_border = "rgb(31353f)",
+            active_border   = "rgb(f69a58)",
+            inactive_border = "rgb(2b2e35)",
         },
 
         resize_on_border = false,
@@ -27,7 +27,7 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = 0xee171a20,
+            color        = 0xee121316,
         },
 
         blur             = {

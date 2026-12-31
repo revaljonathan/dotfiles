@@ -2,7 +2,7 @@ overview {
     workspace-shadow {
         on
     }
-    backdrop-color "#171a20";
+    backdrop-color "#121316";
 }
 
 cursor {

@@ -1,19 +1,19 @@
 /* aesc 🐣 */
-@define-color base #171a20;
-@define-color surface #262930;
-@define-color elevated #31353f;
-@define-color border_base #414650;
-@define-color border_surface #565c68;
+@define-color base #121316;
+@define-color surface #22242a;
+@define-color elevated #2b2e35;
+@define-color border_base #40444c;
+@define-color border_surface #525762;
 
-@define-color text_dim #8f95a4;
-@define-color text_sub #b2bbca;
-@define-color text_main #d3dae6;
-@define-color text_bright #f8f9fc;
+@define-color text_dim #8c919d;
+@define-color text_sub #b0b5bd;
+@define-color text_main #e2e4e7;
+@define-color text_bright #f7f7f8;
 
-@define-color primary #fcbdd8;
-@define-color secondary #99befa;
-@define-color tertiary #d5bdff;
-@define-color error #f88389;
-@define-color warning #f8b17f;
-@define-color success #a7d5ae;
-@define-color special #94e0e0;
+@define-color primary #f69a58;
+@define-color secondary #689ff8;
+@define-color tertiary #b58aff;
+@define-color error #f65c64;
+@define-color warning #f69a58;
+@define-color success #84c58e;
+@define-color special #74d7d7;
