@@ -2,76 +2,38 @@
 set -euo pipefail
 
 STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/caffeine.state"
-LOCKER="quickshell ipc call lockscreen lock"
 
-# Pick the running compositor's display-power command.
-if pgrep -x umbriel >/dev/null 2>&1; then
-    DISPLAY_OFF="umbriel msg dpms-off"
-    DISPLAY_ON="umbriel msg dpms-on"
+if command -v qs >/dev/null 2>&1; then
+    QS="qs"
+elif command -v quickshell >/dev/null 2>&1; then
+    QS="quickshell"
 else
-    DISPLAY_OFF="niri msg action power-off-monitors"
-    DISPLAY_ON="niri msg action power-on-monitors"
+    echo "caf.sh: quickshell/qs not found in PATH" >&2
+    exit 1
 fi
 
-stop_idle() {
-    if pgrep -x swayidle >/dev/null 2>&1; then
-        pkill -x swayidle 2>/dev/null || true
-        for _ in {1..20}; do
-            pgrep -x swayidle >/dev/null 2>&1 || break
-            sleep 0.05
-        done
-    fi
+ipc_call() {
+    "$QS" ipc call caffeine "$1"
 }
 
-notify_ui() {
+notify_waybar() {
     pkill -sigrtmin+13 waybar 2>/dev/null || true
-    quickshell ipc call bar updateCaffeine
 }
 
-start_sleep() {
-    stop_idle
-    echo "sleep" > "$STATE_FILE"
-    setsid -f swayidle -w \
-        timeout 150 'brightnessctl -s set 5%' \
-        resume 'brightnessctl -r' \
-        timeout 300 "$DISPLAY_OFF" \
-        resume "$DISPLAY_ON" \
-        timeout 600 'systemctl suspend' \
-        before-sleep "$LOCKER" \
-        </dev/null >/dev/null 2>&1
-    notify_ui
-}
-
-start_caffed() {
-    stop_idle
-    echo "caffed" > "$STATE_FILE"
-    setsid -f swayidle -w \
-        timeout 240 'brightnessctl -s set 5%' \
-        resume 'brightnessctl -r' \
-        timeout 450 "$DISPLAY_OFF" \
-        resume "$DISPLAY_ON" \
-        timeout 600 "$LOCKER" \
-        before-sleep "$LOCKER" \
-        </dev/null >/dev/null 2>&1
-    notify_ui
+get_state() {
+    local state
+    if state="$(ipc_call state 2>/dev/null)"; then
+        printf '%s\n' "${state//$'\r'/}"
+    elif [[ -f "$STATE_FILE" ]]; then
+        tr -d '[:space:]' < "$STATE_FILE"
+        printf '\n'
+    else
+        printf 'sleep\n'
+    fi
 }
 
 is_caffed() {
-    if [[ -f "$STATE_FILE" ]]; then
-        [[ "$(<"$STATE_FILE")" == "caffed" ]]
-    else
-        pgrep -f 'swayidle.*1200' >/dev/null 2>&1
-    fi
-}
-
-toggle() {
-    if is_caffed; then
-        start_sleep
-        # notify-send -a "Caffeine" "Caffeine OFF" "Normal sleep timeouts active" 2>/dev/null || true
-    else
-        start_caffed
-        # notify-send -a "Caffeine" "Caffeine ON" "Suspend disabled, longer screen timeouts active" 2>/dev/null || true
-    fi
+    [[ "$(get_state)" == "caffed" ]]
 }
 
 ACTION="${1:-}"
@@ -86,13 +48,16 @@ fi
 
 case "$ACTION" in
     sleep|off|normal)
-        start_sleep
+        ipc_call sleep >/dev/null
+        notify_waybar
         ;;
     caffed|on|caffeine)
-        start_caffed
+        ipc_call caffed >/dev/null
+        notify_waybar
         ;;
     toggle)
-        toggle
+        ipc_call toggle >/dev/null
+        notify_waybar
         ;;
     status)
         if is_caffed; then
@@ -117,7 +82,7 @@ case "$ACTION" in
         ;;
     -h|--help)
         echo "Usage: $(basename "$0") [sleep|caffed|toggle|status|is-caffed|is-sleep]"
-        echo "Controls swayidle timeout profiles (normal sleep vs caffeinated)."
+        echo "Controls duskqs native Quickshell idle profiles (normal sleep vs caffeinated)."
         ;;
     *)
         echo "Unknown action: $ACTION" >&2
