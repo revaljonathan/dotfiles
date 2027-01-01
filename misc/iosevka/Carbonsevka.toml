@@ -85,12 +85,6 @@ percent = "rings-segmented-slash"
 bar = "force-upright"
 question = "corner"
 decorative-angle-brackets = "middle"
-lig-ltgteq = "flat"
-lig-neq = "slightly-slanted"
-lig-equal-chain = "without-notch"
-lig-hyphen-chain = "without-notch"
-lig-double-arrow-bar = "without-notch"
-lig-single-arrow-bar = "without-notch"
 
 [buildPlans.Carbonsevka.variants.italic]
 one = "base"
@@ -171,13 +165,6 @@ percent = "rings-segmented-slash"
 bar = "natural-slope"
 question = "corner"
 decorative-angle-brackets = "middle"
-lig-ltgteq = "flat"
-lig-neq = "slightly-slanted"
-lig-equal-chain = "without-notch"
-lig-hyphen-chain = "without-notch"
-lig-plus-chain = "without-notch"
-lig-double-arrow-bar = "without-notch"
-lig-single-arrow-bar = "without-notch"
 
 [buildPlans.Carbonsevka.weights.Regular]
 shape = 400
