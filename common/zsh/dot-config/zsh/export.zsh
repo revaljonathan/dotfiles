@@ -17,6 +17,7 @@ export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
 
 export PATH="$HOME/.cargo/bin:$PATH"
 export GOPATH=$HOME/.go
+export PATH="$HOME/.blood/bin:$PATH"
 export PATH="$GOPATH/bin:$PATH"
 export PATH="$HOME/.local/opt/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
